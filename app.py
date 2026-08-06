@@ -257,9 +257,9 @@ def load_prediction_history() -> pd.DataFrame:
 # AUTHENTICATION GATE (module: extension only — independent of the ML
 # code below. Nothing past this point runs until a user is logged in.)
 # ---------------------------------------------------------------------
-from authentication import auth as _auth
-from authentication import login as _login
-from authentication import utils as _auth_utils
+import auth as _auth
+import login as _login
+import utils as _auth_utils
 
 _auth.init()
 
