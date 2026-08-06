@@ -10,7 +10,8 @@ injection.
 from datetime import datetime, timedelta
 from typing import Optional
 
-from . import database, security
+import database
+import security
 
 
 def get_user(username: str) -> Optional[dict]:
