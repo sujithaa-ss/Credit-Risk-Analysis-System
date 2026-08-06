@@ -13,7 +13,7 @@ screen doesn't look like a bolted-on separate app:
 import time
 import streamlit as st
 
-from . import auth
+import auth
 
 _LOGIN_CSS = """
 <style>
