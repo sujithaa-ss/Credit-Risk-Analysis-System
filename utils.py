@@ -8,7 +8,7 @@ when logged OUT) and auth.py (which has no UI at all).
 
 import streamlit as st
 
-from . import auth
+import auth
 
 _PROFILE_CSS = """
 <style>
