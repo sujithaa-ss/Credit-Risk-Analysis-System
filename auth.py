@@ -28,7 +28,9 @@ import secrets
 
 import streamlit as st
 
-from . import database, security, users as user_store
+import database
+import security
+import users as user_store
 
 # ---------------------------------------------------------------------
 # Role -> allowed page-keys. Keys match NAV_ITEMS / VALID_PAGES in
