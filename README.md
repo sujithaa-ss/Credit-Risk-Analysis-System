@@ -65,4 +65,4 @@ streamlit run app.py
 
 ## Author
 
-Sujitha S
+Sujitha S S
