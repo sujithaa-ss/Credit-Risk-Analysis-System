@@ -14,7 +14,7 @@ import os
 import sqlite3
 from datetime import datetime
 
-from . import security
+import security
 
 _BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../credit_risk_project
 DB_PATH = os.path.join(_BASE, "data", "users.db")
