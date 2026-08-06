@@ -29,10 +29,11 @@ plt.rcParams.update({
 })
 RISK_PALETTE = ["#34D399", "#EF4444"]
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_PATH = os.path.join(BASE, "models", "best_model.pkl")
-DATA_PATH = os.path.join(BASE, "data", "clean_loan_data.csv")
-HISTORY_PATH = os.path.join(BASE, "data", "prediction_history.csv")
+BASE = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(BASE, "best_model.pkl")
+DATA_PATH = os.path.join(BASE, "clean_loan_data.csv")
+HISTORY_PATH = os.path.join(BASE, "prediction_history.csv")
 HISTORY_COLUMNS = [
     "Customer Name", "Age", "Credit Score", "Loan Amount",
     "Default Probability", "Risk Category", "Recommendation", "Date Time",
