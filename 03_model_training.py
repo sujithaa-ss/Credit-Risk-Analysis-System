@@ -77,17 +77,35 @@ best_name = results_df.iloc[0]["Model"]
 best_model = trained_models[best_name]
 print(f"\nBest model selected: {best_name}")
 
-# ---- Save best model + feature list ----
-joblib.dump({"model": best_model, "features": FEATURES, "name": best_name},
-            os.path.join(PROJECT_ROOT, "models", "best_model.pkl"))
+# Create folders if they don't exist
+os.makedirs(os.path.join(PROJECT_ROOT, "models"), exist_ok=True)
+os.makedirs(os.path.join(PROJECT_ROOT, "reports"), exist_ok=True)
 
-# Also save all models comparison for the report
-results_df.to_csv(os.path.join(PROJECT_ROOT, "reports", "model_comparison.csv"), index=False)
+# Save best model
+joblib.dump(
+    {
+        "model": best_model,
+        "features": FEATURES,
+        "name": best_name,
+    },
+    os.path.join(PROJECT_ROOT, "models", "best_model.pkl")
+)
 
-# ---- Feature importance (if available) ----
+# Save model comparison
+results_df.to_csv(
+    os.path.join(PROJECT_ROOT, "reports", "model_comparison.csv"),
+    index=False
+)
+
+# Save feature importance
 if hasattr(best_model, "feature_importances_"):
-    importance = pd.Series(best_model.feature_importances_, index=FEATURES).sort_values(ascending=False)
-    print("\nTop 5 important features:\n", importance.head())
-    importance.to_csv(os.path.join(PROJECT_ROOT, "reports", "feature_importance.csv"))
+    importance = pd.Series(
+        best_model.feature_importances_,
+        index=FEATURES
+    ).sort_values(ascending=False)
+
+    importance.to_csv(
+        os.path.join(PROJECT_ROOT, "reports", "feature_importance.csv")
+    )
 
 print("\nModel saved -> models/best_model.pkl")
