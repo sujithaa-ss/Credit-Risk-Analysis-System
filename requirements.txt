@@ -4,5 +4,5 @@ scikit-learn
 matplotlib
 seaborn
 joblib
-streamlit
+scikit-learn==1.8.0
 bcrypt
